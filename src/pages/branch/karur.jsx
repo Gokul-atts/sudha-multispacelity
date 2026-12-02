@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import hospitalBuilding from "@/assets/aboutus/why-about-sudha.webp";
+import hospitalBuilding from "@/assets/karur/hospital.webp";
 import overviewConsultation from "@/assets/karur/overview-consultation.webp";
 import Accordion from "@/components/Accordion";
 import KarurDoctors from "@/components/KarurDoctors";
