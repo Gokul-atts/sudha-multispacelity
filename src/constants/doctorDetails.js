@@ -79,6 +79,15 @@ import Raghupathi from "@/assets/karur/three.webp";
 import Shivakumar from "@/assets/karur/four.webp";
 import Poovendran from "@/assets/karur/five.webp";
 import SathishKumar from "@/assets/karur/six.webp";
+import MANOKARAN from "@/assets/karur/ten.webp";
+import SREEKUMAR from "@/assets/karur/seven.webp";
+import KAVINKUMAR from "@/assets/karur/nine.webp";
+import ROOPAK from "@/assets/karur/twele.webp";
+import ELAKKIYA from "@/assets/karur/forteen.webp";
+import PREETHA from "@/assets/karur/elven.webp";
+import SUGESHWARAN from "@/assets/karur/fifteen.webp";
+import MAHENDRAN from "@/assets/karur/tharteen.webp";
+import UMASHANKAR from "@/assets/karur/seventen.webp";
 
 
 
@@ -4882,7 +4891,7 @@ export const doctorskarur = [
     name: "Dr.T.Poovendran",
     speciality: "MS (General Surgen) & DNB Urology",
     qualification: "Consultant in Urology",
-    degrees: "",
+    degrees: "MS (Gen Sug).,DNB (Urology)",
     image: Poovendran,
     doctordetail: [
       {
@@ -4941,7 +4950,7 @@ export const doctorskarur = [
     name: "Dr.G.Sathish Kumar",
     speciality: "DNB,FIAGES,FALS, General surgery",
     qualification: "General & Laparoscopic Surgeon",
-    degrees: "",
+    degrees: "DNB,FIAGES,FALS, General surgery ",
     image: SathishKumar,
     doctordetail: [
       {
@@ -4993,6 +5002,106 @@ export const doctorskarur = [
           list: ["Geriatrics", "Palliative Care", "Alzheimer’s"],
         },
       },
+    ],
+  },
+  {
+    id: 7,
+    name: "DR.S.MOHAN",
+    speciality: "M.Ch Neuro Surgery",
+    qualification: "Neuro Surgeon",
+    degrees: "M.Ch Neuro Surgery",
+    image: Mohan,
+    doctordetail: [
+    ],
+  },
+  {
+    id: 8,
+    name: "DR.S.MANOKARAN",
+    speciality: "MO, DM (Nephrology)",
+    qualification: "Nephrology",
+    degrees: "MO, DM (Nephrology)",
+    image: MANOKARAN,
+    doctordetail: [
+    ],
+  },
+  {
+    id: 9,
+    name: "DR.S.SREEKUMAR",
+    speciality: "DM (Endocrinologist)",
+    qualification: "Endocrinology",
+    degrees: "DM (Endocrinologist)",
+    image: SREEKUMAR,
+    doctordetail: [
+    ],
+  },
+  {
+    id: 9,
+    name: "DR.M.P.KAVINKUMAR",
+    speciality: "MBBS, ECFMG, MS (ENT)",
+    qualification: " Post Doctoral Fellowship in phonosurgery (CMC, Vellore)",
+    degrees: "MBBS, ECFMG, MS (ENT)",
+    image: KAVINKUMAR,
+    doctordetail: [
+    ],
+  },
+  {
+    id: 10,
+    name: "DR.ROOPAK VISAKAN RAJA",
+    speciality: "MBBS, MS FHNO, PDCC",
+    qualification: "Head, Neck & Skull Base Surgeon",
+    degrees: "MBBS, MS FHNO, PDCC",
+    image: ROOPAK,
+    doctordetail: [
+    ],
+  },
+  {
+    id: 11,
+    name: "DRS.ELAKKIYA",
+    speciality: "MBBS, MS (ENT)",
+    qualification: "Otolaryngology",
+    degrees: "MBBS, MS (ENT)",
+    image: ELAKKIYA,
+    doctordetail: [
+    ],
+  },
+  {
+    id: 12,
+    name: "DR.P.PREETHA",
+    speciality: "DNB (Anaesthesia)",
+    qualification: "Anaesthesia",
+    degrees: "DNB (Anaesthesia)",
+    image: PREETHA,
+    doctordetail: [
+    ],
+  },
+  {
+    id: 13,
+    name: "DR.J.SUGESHWARAN",
+    speciality: "MD(RT), DNB (RT), FFM, ECMO",
+    qualification: "Radiation Oncologist",
+    degrees: "MD(RT), DNB (RT), FFM, ECMO",
+    image: SUGESHWARAN,
+    doctordetail: [
+    ],
+  },
+  {
+    id: 14,
+    name: "DR.R.MAHENDRAN",
+    speciality: "MS, MCh, Surgical Oncology",
+    qualification: "Surgical Oncologist",
+    degrees: "MS, MCh, Surgical Oncology",
+    image: MAHENDRAN,
+    doctordetail: [
+    ],
+  },
+  {
+    id: 15,
+    name: "DR.P.UMASHANKAR",
+    speciality: "MBBS, M.S. M.Ch. (paediatric Surgery)",
+    qualification: "Paediatric Surgeon",
+    degrees: "MBBS, M.S. M.Ch. (paediatric Surgery)",
+    image: UMASHANKAR,
+    doctordetail: [
     ],
   },
   
