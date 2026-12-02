@@ -1,4 +1,5 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/pages/header/Navbar";
 import Footer from "@/pages/footer/Footer";
@@ -77,6 +78,18 @@ export default function RootLayout({ children }) {
       <body
         className={`${plusJakartaSans.variable} antialiased`}
       >
+               <Script id="sudha-gtm-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+            window.gtag = function gtag() { window.dataLayer.push(arguments); };
+            window.gtag("js", new Date());
+          `}
+        </Script>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-W2Z5ZW6"
+          strategy="afterInteractive"
+        />
         <Navbar />
         {children}
         <Footer />
