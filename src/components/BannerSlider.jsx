@@ -1,7 +1,6 @@
 "use client";
 import React, { useRef, useState, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import Link from "next/link";
 import { GoThumbsup } from "react-icons/go";
@@ -83,10 +82,16 @@ const slides = [
   },
 ];
 
+const VIDEO_LOAD_TIMEOUT = 8000;
+const SLIDE_DISPLAY_TIME = 5000;
+
 const BannerSlider = () => {
   const swiperRef = useRef(null);
   const progressRefs = useRef([]);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [{ index: activeIndex, media }, setSlide] = useState({
+    index: 0,
+    media: "loading",
+  });
   const [playVideo, setPlayVideo] = useState(false);
 
   useEffect(() => {
@@ -97,25 +102,63 @@ const BannerSlider = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  // 🔹 Progress bar animation
   useEffect(() => {
-    progressRefs.current.forEach((ref, i) => {
-      if (!ref) return;
-      ref.style.transition = "none";
-      ref.style.width = "0%";
+    if (!playVideo || media !== "loading") return;
 
-      if (i === activeIndex) {
-        setTimeout(() => {
-          ref.style.transition = "width 5s linear";
-          ref.style.width = "100%";
-        }, 50);
-      }
+    const timeout = setTimeout(() => {
+      setSlide((current) =>
+        current.index === activeIndex && current.media === "loading"
+          ? { index: activeIndex, media: "poster" }
+          : current
+      );
+    }, VIDEO_LOAD_TIMEOUT);
+
+    return () => clearTimeout(timeout);
+  }, [activeIndex, media, playVideo]);
+
+  useEffect(() => {
+    if (media === "loading") return;
+
+    const progress = progressRefs.current[activeIndex];
+    const frame = requestAnimationFrame(() => {
+      if (!progress) return;
+      progress.style.transition = "width " + SLIDE_DISPLAY_TIME + "ms linear";
+      progress.style.width = "100%";
     });
-  }, [activeIndex]);
 
+    const timeout = setTimeout(() => {
+      const swiper = swiperRef.current?.swiper;
+      if (swiper && !swiper.destroyed && swiper.realIndex === activeIndex) {
+        swiper.slideNext();
+      }
+    }, SLIDE_DISPLAY_TIME);
 
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timeout);
+      if (progress) {
+        progress.style.transition = "none";
+        progress.style.width = "0%";
+      }
+    };
+  }, [activeIndex, media]);
 
-  // 🔹 Bottom tab click
+  function updateMedia(index, nextMedia) {
+    setSlide((current) =>
+      current.index === index && current.media !== "poster" && current.media !== nextMedia
+        ? { index, media: nextMedia }
+        : current
+    );
+  }
+
+  function handleSlideChange(swiper) {
+    setSlide((current) =>
+      current.index === swiper.realIndex
+        ? current
+        : { index: swiper.realIndex, media: "loading" }
+    );
+  }
+
   const handleTabClick = (index) => {
     if (swiperRef.current?.swiper) {
       swiperRef.current.swiper.slideToLoop(index);
@@ -128,53 +171,41 @@ const BannerSlider = () => {
     
       <Swiper
         ref={swiperRef}
-        modules={[Autoplay]}
         spaceBetween={0}
         slidesPerView={1}
         loop
-        autoplay={{ delay: 5000, disableOnInteraction: false }}
-        onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-        className="h-full py-36  rounded-3xl"
+        onSlideChange={handleSlideChange}
+        className="h-full rounded-3xl"
       >
         {slides.map((slide, index) => (
           <SwiperSlide key={index}>
-            <div className="relative w-full h-[90vh]">
-              {/* Background Video */}
-              {/* <video
-                src={slide.video}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="none"
-                poster={slide.img}
-                className="w-full h-full object-cover"
-              /> */}
-
-              {
-                playVideo ? (
-                  <video
-                    src={slide.video}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    poster={slide.img}
-
-                  />
-                ) : (
-                  <Image
-                      src={slide.img}
-                      alt={slide.heading}
-                      fill
-                      priority={index === 0}
-                      fetchPriority={index === 0 ? "high" : "auto"}
-                      sizes="100vw"
-                      className="object-cover"
-                  />
-                )
-              }
+            <div className="relative h-full w-full bg-[#0c122a]">
+              <Image
+                src={slide.img}
+                alt={slide.heading}
+                fill
+                priority={index === 0}
+                fetchPriority={index === 0 ? "high" : "auto"}
+                sizes="100vw"
+                className="object-cover lg:!object-fill"
+              />
+              {playVideo && index === activeIndex && media !== "poster" && (
+                <video
+                  src={slide.video}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  poster={slide.img.src}
+                  onPlaying={() => updateMedia(index, "playing")}
+                  onError={() => updateMedia(index, "poster")}
+                  className={
+                    "absolute inset-0 h-full w-full object-cover lg:object-fill " +
+                    (media === "playing" ? "opacity-100" : "opacity-0")
+                  }
+                />
+              )}
 
               {/* Gradient Overlay */}
               <div
