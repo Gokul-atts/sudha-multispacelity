@@ -1,0 +1,83 @@
+﻿.backgroundMotion {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  inset: -35% -20%;
+  background:
+    radial-gradient(ellipse at 76% 28%, rgb(110 166 255 / 32%), transparent 34%),
+    radial-gradient(ellipse at 14% 86%, rgb(99 124 247 / 38%), transparent 34%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.cross {
+  position: absolute;
+  display: grid;
+  width: clamp(1.1rem, 2.6vw, 2.2rem);
+  aspect-ratio: 1;
+  place-items: center;
+  color: #a5cdff;
+  animation: float 7s ease-in-out infinite;
+}
+
+.cross::before,
+.cross::after {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  content: "";
+}
+
+.cross::after {
+  rotate: 90deg;
+}
+
+.cross:nth-of-type(2) {
+  top: 14%;
+  right: 11%;
+}
+
+.cross:nth-of-type(3) {
+  top: 20%;
+  left: 9%;
+  animation-delay: -2s;
+}
+
+.cross:nth-of-type(4) {
+  right: 28%;
+  bottom: 7%;
+  animation-delay: -4s;
+}
+
+.backgroundMotion[data-active="false"] > span {
+  animation-play-state: paused;
+}
+
+@keyframes drift {
+  from { transform: translate3d(-7%, 4%, 0); }
+  to { transform: translate3d(8%, -5%, 0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.2; }
+  50% { transform: translateY(-12px) scale(1.12); opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow,
+  .cross {
+    animation: none;
+  }
+
+  .cross {
+    opacity: 0.28;
+  }
+}

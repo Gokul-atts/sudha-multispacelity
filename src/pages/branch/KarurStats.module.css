@@ -1,0 +1,23 @@
+.notch {
+  background-color: #f0f7fd;
+  border-top-left-radius: 0.9rem;
+}
+
+.notch::before,
+.notch::after {
+  position: absolute;
+  width: 0.75rem;
+  height: 0.75rem;
+  content: "";
+  background: radial-gradient(circle at top left, transparent 69%, #f0f7fd 72%);
+}
+
+.notch::before {
+  right: 100%;
+  bottom: 0;
+}
+
+.notch::after {
+  right: 0;
+  bottom: 100%;
+}

@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Slider from "react-slick";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useState } from "react";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
@@ -28,10 +27,12 @@ const facilities = [
 ];
 
 // ---- custom arrows ---- //
-const CustomPrev = ({ onClick, disabled }) => (
+const CustomPrev = ({ onClick }) => (
   <button
+    type="button"
+    aria-label="Previous facility"
     onClick={onClick}
-    disabled={disabled}
+    disabled={!onClick}
     className={`
       absolute -bottom-14 right-14 z-10
       border border-[#2A3D90] text-[#2A3D90]
@@ -44,10 +45,12 @@ const CustomPrev = ({ onClick, disabled }) => (
   </button>
 );
 
-const CustomNext = ({ onClick, disabled }) => (
+const CustomNext = ({ onClick }) => (
   <button
+    type="button"
+    aria-label="Next facility"
     onClick={onClick}
-    disabled={disabled}
+    disabled={!onClick}
     className={`
       absolute -bottom-14 right-4 z-10
       border border-white bg-[#2B3990]
@@ -62,23 +65,14 @@ const CustomNext = ({ onClick, disabled }) => (
 );
 
 export default function FacilitySlider() {
-  const [current, setCurrent] = useState(0);
-
-  const slidesToShow = 5;
-
   const settings = {
     dots: false,
     infinite: false, // important for disabling arrows
     speed: 500,
-    slidesToShow,
+    slidesToShow: 5,
     slidesToScroll: 1,
-    beforeChange: (_, next) => setCurrent(next),
-    prevArrow: (
-      <CustomPrev disabled={current === 0} />
-    ),
-    nextArrow: (
-      <CustomNext disabled={current >= facilities.length - slidesToShow} />
-    ),
+    prevArrow: <CustomPrev />,
+    nextArrow: <CustomNext />,
     responsive: [
       { breakpoint: 1024, settings: { slidesToShow: 3 } },
       { breakpoint: 640, settings: { slidesToShow: 2 } },
@@ -88,15 +82,14 @@ export default function FacilitySlider() {
   return (
     <section className="bg-[#EEF8FF] mb-10 rounded-2xl">
       {/* Header */}
-      <div className="flex justify-center">
+      {/* <div className="flex justify-center">
         <h6 className="bg-white text-[#2B3990] px-6 py-2 rounded-full text-md font-bold">
           Cutting-Edge Facilities
         </h6>
-      </div>
+      </div> */}
 
       <h2 className="text-center text-[30px] mt-4 sm:mt-6">
-        Advanced Medical Devices and <br className="hidden sm:block" />
-        International Technology
+        State-of-the-Art Facilities
       </h2>
 
       {/* Slider */}

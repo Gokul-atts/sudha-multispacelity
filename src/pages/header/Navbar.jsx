@@ -27,7 +27,8 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const [isScrolled, setIsScrolled] = useState(false);
-  const hasSolidHeader = isScrolled || pathname === "/multispecialty-hospital-karur";
+  const isKarurPage = pathname === "/multispecialty-hospital-karur";
+  const hasSolidHeader = isScrolled;
   const [hovering, setHovering] = useState(null);
   const activeLink = hovering === null ? null : links[hovering];
   const showMegaMenu = Boolean(activeLink?.subLinks && activeLink.type !== "branches");
@@ -84,10 +85,14 @@ export default function Navbar() {
 
   return (
     <>
-      <div className="hidden md:block text-sm text-black py-4 max-w-7xl mx-auto">
+      <div className={cn("hidden md:block text-sm text-black py-4 max-w-7xl mx-auto", isKarurPage && "px-5")}>
         <div className="max-w-screen-xl mx-auto flex flex-col md:flex-row justify-between items-center gap-y-2">
           {/* Left - Welcome Text */}
-          <p className="text-center md:text-left ">UpComing Events</p>
+          <p className="text-center md:text-left">
+            {isKarurPage
+              ? "Welcome to Sudha Multispeciality Hospital in Karur!"
+              : "UpComing Events"}
+          </p>
 
           {/* Right - Contact Numbers */}
           <div className="flex gap-4 items-center text-sm">
@@ -127,6 +132,8 @@ export default function Navbar() {
           "sticky top-0 z-50 mb-pl transition-all supports-[backdrop-filter]:bg-background-transparent",
           hasSolidHeader
             ? "w-full bg-white text-black" // ✅ no mb-top when scrolled
+            : isKarurPage
+            ? "max-w-7xl mx-auto bg-transparent text-white"
             : isWhitePage
             ? "max-w-7xl mx-auto bg-transparent text-white lg:text-white mb-top" // ✅ mb-top only when not scrolled
             : "max-w-7xl mx-auto bg-transparent text-white mb-top" // ✅ mb-top only when not scrolled

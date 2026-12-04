@@ -1,216 +1,97 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
-import {
-  Activity,
-  Ambulance,
-  Bone,
-  Brain,
-  CalendarDays,
-  ClipboardList,
-  Ear,
-  HeartHandshake,
-  HeartPulse,
-  MapPin,
-  MessagesSquare,
-  Phone,
-  ScanLine,
-  ShieldCheck,
-  Stethoscope,
-  Syringe,
-  Wallet,
-  Wind,
-} from "lucide-react";
-import Image from "next/image";
+import { MapPin, Phone, TestTubeDiagonal, ThumbsUp } from "lucide-react";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
-import hospitalBuilding from "@/assets/karur/hospital.webp";
-import overviewConsultation from "@/assets/karur/overview-consultation.webp";
+import hospitalBanner from "@/assets/karur/home-banner.png";
+import mobileHospitalBanner from "@/assets/karur/mobile-home-banner.png";
+import experienceIcon from "@/assets/home/cards/c1.svg";
+import emergencyIcon from "@/assets/whysudha/emergency-call.svg";
+import departmentsIcon from "@/assets/home/cards/c3.svg";
+import patientBedsIcon from "@/assets/home/cards/c2.svg";
+import cardiologyIcon from "@/assets/home/medical/cardiology.svg";
+import orthopedicsIcon from "@/assets/home/medical/orthopaedics.svg";
+import surgeryIcon from "@/assets/home/medical/surgery-room.svg";
+import medicineIcon from "@/assets/home/medical/general-medicine.svg";
+import neurologyIcon from "@/assets/home/medical/neurology.svg";
+import urgentCareIcon from "@/assets/home/medical/emergency-care.svg";
+import pulmonologyIcon from "@/assets/home/medical/pulmonology.svg";
+import radiologyIcon from "@/assets/home/medical/diagnostic-radiology.svg";
+import entIcon from "@/assets/home/medical/ent.svg";
+import credibilityIcon from "@/assets/whysudha/1.svg";
+import listeningIcon from "@/assets/whysudha/2.svg";
+import affordabilityIcon from "@/assets/whysudha/3.svg";
+import technologyIcon from "@/assets/whysudha/4.svg";
+import followUpIcon from "@/assets/whysudha/5.svg";
 import Accordion from "@/components/Accordion";
+import FacilitySlider from "@/components/FacilitySlider";
+import HospitalReviews from "@/components/HospitalReviews";
 import KarurDoctors from "@/components/KarurDoctors";
-import KarurTestimonials from "@/components/KarurTestimonials";
+import KarurReveal from "@/components/KarurReveal";
+import styles from "./KarurStats.module.css";
 
-const branchStats = [
-  { label: "Years of Sudha care", value: "40+" },
-  { label: "Emergency care", value: "24/7" },
-  { label: "Departments", value: "15+" },
-  { label: "Patient beds", value: "50+" },
+const bannerAlt = "Exterior of Sudha Multispeciality Hospital in Karur";
+const { props: desktopBanner } = getImageProps({
+  src: hospitalBanner,
+  alt: bannerAlt,
+  loading: "eager",
+  fetchPriority: "high",
+  sizes: "(min-width: 1536px) 1480px, 100vw",
+});
+const { props: mobileBanner } = getImageProps({
+  src: mobileHospitalBanner,
+  alt: bannerAlt,
+  sizes: "calc(100vw - 1.5rem)",
+});
+
+const karurStats = [
+  { label: "Years of Sudha care", value: "40+", icon: experienceIcon },
+  { label: "Emergency care", value: "24/7", icon: emergencyIcon },
+  { label: "Departments", value: "15+", icon: departmentsIcon },
+  { label: "Patient beds", value: "50+", icon: patientBedsIcon },
+];
+
+const karurDepartments = [
+  { label: "Cardiology", icon: cardiologyIcon },
+  { label: "Orthopedics", icon: orthopedicsIcon },
+  { label: "General Surgery", icon: surgeryIcon },
+  { label: "General Medicine", icon: medicineIcon },
+  { label: "Neurology", icon: neurologyIcon },
+  { label: "Emergency Care", icon: urgentCareIcon },
+  { label: "Pulmonology", icon: pulmonologyIcon },
+  { label: "Endocrinology", Icon: TestTubeDiagonal, isNew: true },
+  { label: "Radiology", icon: radiologyIcon },
+  { label: "ENT", icon: entIcon },
 ];
 
 const careReasons = [
   {
-    icon: ShieldCheck,
     title: "Credibility",
+    icon: credibilityIcon,
     description:
       "Sudha Hospitals brings more than 40 years of experience in caring for families to its new Karur branch.",
   },
   {
-    icon: MessagesSquare,
     title: "Listening that Cares",
+    icon: listeningIcon,
     description:
       "Share your concerns, ask questions and talk through the next steps in your care with your doctor in Karur.",
   },
   {
-    icon: Wallet,
     title: "Affordability",
+    icon: affordabilityIcon,
     description:
       "Speak with our team about expected consultation and test costs so you can plan your visit.",
   },
   {
-    icon: ScanLine,
     title: "Cutting Edge Technology",
+    icon: technologyIcon,
     description:
       "Diagnostic imaging in Karur helps your doctors assess your condition and discuss the next steps with you.",
   },
   {
-    icon: HeartHandshake,
     title: "Care Beyond Treatment",
+    icon: followUpIcon,
     description:
       "Return to Karur for follow-up care. If you need advanced treatment in Erode, the team can help coordinate your referral.",
-  },
-];
-
-const specialities = [
-  {
-    icon: HeartPulse,
-    title: "Cardiology",
-    description: "Heart check-ups and care for common heart conditions.",
-  },
-  {
-    icon: Bone,
-    title: "Orthopedics",
-    description: "Care for fractures, joint pain and sports injuries.",
-  },
-  {
-    icon: Syringe,
-    title: "General Surgery",
-    description: "Surgical care for hernias, gallstones and other conditions.",
-  },
-  {
-    icon: Stethoscope,
-    title: "General Medicine",
-    description: "Care for fever, infections and common health concerns.",
-  },
-  {
-    icon: Brain,
-    title: "Neurology",
-    description: "Care for headaches, seizures and nervous system disorders.",
-  },
-  {
-    icon: Ambulance,
-    title: "Emergency Care",
-    description: "24/7 urgent care for injuries, accidents and illnesses.",
-  },
-  {
-    icon: Wind,
-    title: "Pulmonology",
-    description: "Care for asthma, cough and other breathing problems.",
-  },
-  {
-    icon: Ear,
-    title: "ENT",
-    description: "Treatment for ear, nose and throat conditions.",
-  },
-  {
-    icon: Activity,
-    title: "Endocrinology",
-    isNew: true,
-    description: "Expert care for diabetes, thyroid and hormonal disorders.",
-  },
-  {
-    icon: ScanLine,
-    title: "Radiology",
-    description: "Diagnostic imaging for accurate treatment planning.",
-  },
-];
-
-const sampleTestimonials = [
-  {
-    name: "K. Meenakshi",
-    initials: "KM",
-    quote:
-      "When I called to book a visit, the team explained which appointment to request and what to bring. Knowing the plan made it easier to prepare.",
-  },
-  {
-    name: "S. Arul",
-    initials: "SA",
-    quote:
-      "I had a few questions about the tests my doctor suggested. We went through them one by one, and I had time to ask about anything I did not understand.",
-  },
-  {
-    name: "R. Kavitha",
-    initials: "RK",
-    quote:
-      "Before I left, we talked about when to come back and which reports to bring. I knew what to do before the next visit.",
-  },
-  {
-    name: "P. Selvi",
-    initials: "PS",
-    quote: "I brought my older reports with me. The doctor looked through them first, which helped me explain what had already been checked.",
-  },
-  {
-    name: "M. Senthil",
-    initials: "MS",
-    quote: "The appointment desk asked which speciality I needed and helped me choose a time that worked for me.",
-  },
-  {
-    name: "V. Revathi",
-    initials: "VR",
-    quote: "I came with my mother and took notes while we spoke with the doctor. We were glad there was time for both of us to ask questions.",
-  },
-  {
-    name: "T. Karthik",
-    initials: "TK",
-    quote: "I wanted to understand what each test was for. The doctor explained them in everyday language, which made the discussion easier to follow.",
-  },
-  {
-    name: "A. Thendral",
-    initials: "AT",
-    quote: "I called ahead to check the appointment time and took the prescriptions I had at home. That made getting ready for my visit simpler.",
-  },
-  {
-    name: "N. Muthu",
-    initials: "NM",
-    quote: "I was unsure which department to ask for. The team helped me work out where to start when I explained my reason for calling.",
-  },
-  {
-    name: "D. Valli",
-    initials: "DV",
-    quote: "At the end of my visit, I asked for the next steps again. We went over what to bring and what to ask at the follow-up.",
-  },
-  {
-    name: "B. Saravanan",
-    initials: "BS",
-    quote: "I wrote down my questions before the consultation. The doctor went through the list with me so I could keep track of the discussion.",
-  },
-  {
-    name: "R. Thenmozhi",
-    initials: "RT",
-    quote: "I asked about the likely cost of my visit while booking. The conversation helped me prepare and decide what questions to ask next.",
-  },
-  {
-    name: "C. Malarvizhi",
-    initials: "CM",
-    quote: "I had questions about how to get ready for a test. The team explained what to check and whom to call if I was unsure.",
-  },
-  {
-    name: "L. Kumar",
-    initials: "LK",
-    quote: "My family member came with me, and we both had a chance to speak. It was helpful to hear the follow-up instructions together.",
-  },
-  {
-    name: "G. Anitha",
-    initials: "GA",
-    quote: "I asked what I should do if I needed another appointment. The team explained how to contact them and which reports to keep handy.",
-  },
-  {
-    name: "S. Ilango",
-    initials: "SI",
-    quote: "I brought a list of my current medicines. Having it in front of us made it easier to go through my questions in order.",
-  },
-  {
-    name: "J. Nandhini",
-    initials: "JN",
-    quote: "Before leaving, I asked when my follow-up would be. The team explained how to arrange it and what information to have ready when I called.",
   },
 ];
 
@@ -223,9 +104,9 @@ const karurFaq = [
         <Link href="/contact-us" className="font-semibold text-[#2b3990] underline underline-offset-4">
           contact form
         </Link>{" "}
-        or call the Sudha Hospitals helpline at{" "}
-        <a href="tel:+914242454545" className="font-semibold text-[#2b3990] underline underline-offset-4">
-          0424-245-4545
+        or call the Karur branch at{" "}
+        <a href="tel:+914324240200" className="font-semibold text-[#2b3990] underline underline-offset-4">
+          04324-240200
         </a>
         . Mention Karur and the speciality you need when requesting your appointment.
       </>
@@ -242,7 +123,7 @@ const karurFaq = [
       <>
         See the{" "}
         <Link
-          href="#specialities-and-services"
+          href="#departments"
           className="font-semibold text-[#2b3990] underline underline-offset-4"
         >
           specialities section
@@ -267,317 +148,191 @@ const karurFaq = [
   content: <p className="text-base leading-relaxed text-slate-600">{answer}</p>,
 }));
 
-const entrance = {
-  hidden: { opacity: 0.75, y: 16 },
-  visible: { opacity: 1, y: 0 },
-};
-
 export default function Karur() {
-  const reduceMotion = useReducedMotion();
-  const initial = reduceMotion ? false : "hidden";
-
   return (
     <main className="bg-[#f0f7fd] font-[family-name:var(--font-plus-jakarta)] text-slate-900">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
-        <section
-          aria-labelledby="karur-heading"
-          className="grid items-center gap-8 lg:grid-cols-[1.08fr_1fr] lg:gap-12"
-        >
-          <motion.div
-            initial={initial}
-            animate="visible"
-            variants={entrance}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-          >
-          
-
-            <h1
-              id="karur-heading"
-              className="mt-5 text-3xl font-extrabold leading-tight tracking-tight md:text-4xl xl:text-5xl"
-            >
-              Sudha Multispeciality Hospital in{" "}
-              <span className="text-[#2b3990]">Karur</span>
-            </h1>
-
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 md:text-lg">
-              Sudha specialist care, now close to home in Karur. See a
-              specialist, get tests done and receive follow-up care, with the
-              Sudha team in Erode ready for advanced treatment.
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-             
-              <a
-                href="tel:+914242454545"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-[#2b3990] bg-white px-5 text-sm font-bold text-[#2b3990] transition-colors hover:bg-[#e5ecfc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2b3990]"
-              >
-                <Phone aria-hidden="true" className="h-5 w-5" />
-                Call Sudha Hospitals
-              </a>
-            </div>
-
-            <div className="mt-7 space-y-3 text-sm leading-relaxed sm:text-base">
-              <p className="flex items-start gap-3">
-                <MapPin aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#2b3990]" />
-                Karur, Tamil Nadu
-              </p>
-             
-            </div>
-          </motion.div>
-
-          <motion.figure
-            className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-[#e5edf8] shadow-lg"
-            initial={initial}
-            animate="visible"
-            variants={entrance}
-            transition={{ duration: 0.55, delay: 0.08, ease: "easeOut" }}
-          >
-            <Image
-              src={hospitalBuilding}
-              alt="Exterior of Sudha Hospitals in Erode"
-              fill
-              preload
-              sizes="(min-width: 1280px) 560px, (min-width: 1024px) 46vw, calc(100vw - 2rem)"
-              className="object-cover"
-            />
-            <figcaption className="absolute bottom-4 left-4 rounded-lg bg-slate-950/80 px-3 py-2 text-sm font-semibold text-white">
-              Sudha Hospitals, Karur
-            </figcaption>
-          </motion.figure>
-        </section>
-
-        <dl className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-10 lg:grid-cols-4">
-          {branchStats.map(({ label, value }, index) => (
-            <motion.div
-              key={label}
-              className="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6"
-              initial={initial}
-              animate="visible"
-              variants={entrance}
-              transition={{ duration: 0.4, delay: 0.14 + index * 0.07, ease: "easeOut" }}
-            >
-              <dt className="order-2 text-sm text-slate-600">{label}</dt>
-              <dd className="text-2xl font-extrabold text-[#2b3990] sm:text-3xl">
-                {value}
-              </dd>
-            </motion.div>
-          ))}
-        </dl>
-      </div>
-
       <section
-        id="overview"
-        aria-labelledby="karur-overview-heading"
-        className="border-t border-slate-200 bg-white"
+        aria-labelledby="karur-banner-heading"
+        className="relative mx-auto -mt-20 max-w-[96rem] px-3 sm:px-5 lg:px-7"
       >
-        <motion.div
-          initial={initial}
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={entrance}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:px-8 lg:py-20"
-        >
-          <Image
-            src={overviewConsultation}
-            alt="Illustration of a doctor and nurse reviewing an X-ray together"
-            sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, calc(100vw - 2rem)"
-            className="order-2 aspect-[4/3] w-full rounded-3xl object-cover lg:order-none"
-          />
-
-          <div>
-            <p className="text-sm font-bold uppercase tracking-widest text-[#2b3990]">
-              Overview
-            </p>
-            <h2
-              id="karur-overview-heading"
-              className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
-            >
-              Specialist care closer to home
-            </h2>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-slate-600 md:text-lg">
-              <p>
-                Sudha Multispecialty Hospital in Karur brings over 40 years of healthcare expertise, backed by a legacy of trusted medical services since 1985. We offer comprehensive healthcare services with a commitment to quality patient care.he hospital offers specialised care across multiple departments, including Cardiology, Neurology, Pulmonology, Orthopedics, ENT, General Medicine, General Surgery, Endocrinology, and Radiology, along with 24/7 Emergency Care. Sudha Hospitals brings diverse healthcare services together under one roof. Committed to providing safe, high-quality healthcare through transparent practices and compassionate patient care, Sudha Hospitals strives to build lasting trust with every patient and family.
-              </p>
-             
-            </div>
-
-            {/* <div className="mt-6 rounded-2xl bg-[#eef8ff] p-4 text-sm leading-relaxed text-slate-700 sm:p-5">
-              <p>
-                <span className="font-bold text-slate-900">Planning a visit?</span>{" "}
-                Ask our team about specialist availability and outpatient hours.
-              </p>
-              <Link
-                href="/contact-us"
-                className="mt-2 inline-block font-bold text-[#2b3990] underline decoration-1 underline-offset-4 transition-colors hover:text-[#202b72]"
-              >
-                Contact our team
-              </Link>
-            </div> */}
+        <div className="relative isolate flex flex-col overflow-hidden rounded-3xl bg-[#2b3990] xl:min-h-[clamp(32rem,48vw,45rem)] xl:justify-center">
+          <div className="absolute inset-0 -z-10 w-full sm:relative sm:order-2 sm:z-auto sm:aspect-[1232/600] xl:absolute xl:order-none xl:-z-10 xl:aspect-auto">
+            <picture>
+              <source
+                media="(max-width: 575px)"
+                srcSet={mobileBanner.srcSet}
+                sizes={mobileBanner.sizes}
+                width={mobileBanner.width}
+                height={mobileBanner.height}
+              />
+              <img
+                {...desktopBanner}
+                className="absolute inset-x-0 bottom-0 h-auto w-full object-cover object-right sm:h-full"
+              />
+            </picture>
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 hidden h-10 bg-gradient-to-b from-[#2b3990] to-transparent sm:block xl:hidden" />
           </div>
-        </motion.div>
-      </section>
 
-      <section
-        id="why-choose-us"
-        aria-labelledby="karur-why-heading"
-        className="bg-[#f0f7fd] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
-      >
-        <div className="relative isolate mx-auto max-w-[76rem] overflow-hidden rounded-3xl bg-[#202b72] px-5 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-14">
-          <motion.div
-            aria-hidden="true"
-            initial={reduceMotion ? false : { rotate: -12, scale: 0.88 }}
-            whileInView={{ rotate: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 2.4, ease: "easeOut" }}
-            className="pointer-events-none absolute -right-24 -top-40 -z-10 h-[34rem] w-[34rem] rounded-full border border-white/15 bg-[radial-gradient(circle_at_center,rgba(132,170,255,0.28),transparent_68%)]"
-          >
-            <div className="absolute inset-10 rounded-full border border-white/15" />
-            <div className="absolute inset-20 rounded-full border border-white/15" />
-          </motion.div>
-
-          <motion.h2
-            id="karur-why-heading"
-            initial={initial}
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={entrance}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="max-w-2xl text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl"
-          >
-            Why Choose Sudha Hospitals in Karur?
-          </motion.h2>
-
-          <ul className="mt-7 grid auto-rows-fr gap-4 sm:mt-9 sm:grid-cols-4 lg:grid-cols-6 lg:gap-5">
-            {careReasons.map(({ icon: Icon, title, description }, index) => (
-              <motion.li
-                key={title}
-                initial={initial}
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                variants={entrance}
-                transition={{
-                  duration: 0.45,
-                  delay: reduceMotion ? 0 : (index % 3) * 0.07,
-                  ease: "easeOut",
-                }}
-                className={
-                  "rounded-2xl border border-white/60 bg-white p-5 shadow-sm sm:col-span-2 sm:p-6" +
-                  (index === careReasons.length - 2 ? " lg:col-start-2" : "") +
-                  (index === careReasons.length - 1 ? " sm:col-start-2 lg:col-start-4" : "")
-                }
+          <div className="w-full px-5 pb-[max(14rem,calc((100vw_-_1.5rem)*0.86))] pt-28 text-white sm:px-9 sm:pb-6 sm:pt-28 md:px-12 xl:pb-14 xl:pt-24">
+            <div className="max-w-lg sm:max-w-[38rem] xl:max-w-[45%]">
+              <KarurReveal as="p" onMount className="inline-flex max-w-full items-center gap-2 rounded-full bg-[#eef8ff] px-4 py-2 text-xs font-bold text-[#2b3990] sm:text-sm">
+                <ThumbsUp aria-hidden="true" className="h-4 w-4 shrink-0 text-emerald-600" />
+                Healthcare Excellence Made Affordable
+              </KarurReveal>
+              <KarurReveal
+                as="h1"
+                onMount
+                delay={0.08}
+                id="karur-banner-heading"
+                className="mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl xl:text-5xl"
               >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#eef8ff] text-[#2b3990]">
-                  <Icon aria-hidden="true" className="h-5 w-5" />
+                Sudha Multispeciality Hospital in Karur
+              </KarurReveal>
+              <KarurReveal as="p" onMount delay={0.16} className="mt-4 max-w-md text-base leading-relaxed text-white">
+                Sudha specialist care, now close to home in Karur. See a
+                specialist, get tests done and receive follow-up care, with
+                the Sudha team in Erode ready for advanced treatment.
+              </KarurReveal>
+              <KarurReveal onMount delay={0.24} className="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href="tel:+914324240200"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-bold text-[#2b3990] transition-colors hover:bg-[#eef8ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <Phone aria-hidden="true" className="h-4 w-4" />
+                  Call Sudha Hospitals
+                </a>
+                <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/70 px-4 text-sm font-semibold text-white">
+                  <MapPin aria-hidden="true" className="h-4 w-4" />
+                  Karur, Tamil Nadu
                 </span>
-                <h3 className="mt-4 text-lg font-bold leading-snug text-slate-900 sm:text-xl">
-                  {title}
-                </h3>
-                <p className="mt-2 text-base leading-relaxed text-slate-600">
-                  {description}
-                </p>
-              </motion.li>
-            ))}
-          </ul>
+              </KarurReveal>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section
-        id="specialities-and-services"
-        aria-labelledby="karur-specialities-heading"
-        className="border-t border-[#e5edf8] bg-white"
-      >
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-          <motion.div
-            initial={initial}
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={entrance}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="mx-auto max-w-3xl text-center"
-          >
-           
-            <h2
-              id="karur-specialities-heading"
-              className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
+      <section aria-label="Karur hospital at a glance" className="mx-auto max-w-[90rem] px-3 py-6 sm:px-5 sm:py-8 lg:px-7">
+        <dl className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          {karurStats.map(({ label, value, icon }, index) => (
+            <KarurReveal
+              delay={index * 0.06}
+              key={label}
+              className="relative flex min-h-[8.5rem] min-w-0 flex-col overflow-hidden rounded-2xl bg-white p-4 pb-12 sm:min-h-[10rem] sm:p-6 sm:pb-14"
             >
-              Healthcare Services at Sudha Multispecialty Hospital in Karur
-            </h2>
-       
-          </motion.div>
+              <dt className="relative z-10 order-2 mt-1.5 text-sm font-bold leading-snug text-slate-900 sm:text-base">
+                {label}
+              </dt>
+              <dd className="relative z-10 order-1 text-[clamp(1.75rem,4vw,3.25rem)] font-extrabold leading-none text-[#2b3990]">
+                {value}
+              </dd>
+              <span aria-hidden="true" className={styles.notch + " absolute bottom-0 right-0 grid size-12 place-items-center sm:size-16"}>
+                <Image src={icon} alt="" className="size-8 object-contain sm:size-10" />
+              </span>
+            </KarurReveal>
+          ))}
+        </dl>
+      </section>
 
-          <ul className="mt-8 grid auto-rows-fr gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
-            {specialities.map(({ icon: Icon, title, description, isNew }, index) => (
-              <motion.li
-                key={title}
-                initial={initial}
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.18 }}
-                variants={entrance}
-                transition={{
-                  duration: 0.5,
-                  delay: reduceMotion ? 0 : (index % 5) * 0.075,
-                  ease: "easeOut",
-                }}
-                className="group flex h-full min-w-0 flex-col gap-3 rounded-2xl border border-[#dce5f0] bg-white p-5 shadow-sm transition-colors hover:border-[#b8c9ed] hover:bg-[#f8fbff] lg:p-4 xl:p-5"
+      <section id="departments" aria-labelledby="karur-departments-heading" className="bg-white">
+        <div className="mx-auto max-w-[96rem] px-3 py-10 sm:px-5 sm:py-14 lg:px-7 lg:py-16">
+          <KarurReveal className="mx-auto max-w-3xl text-center">
+            <p className="inline-flex rounded-full bg-[#eef8ff] px-4 py-2 text-sm font-bold text-[#2b3990]">
+              Our Departments
+            </p>
+            <h2
+              id="karur-departments-heading"
+              className="mt-4 text-2xl font-extrabold leading-snug text-slate-950 sm:text-3xl lg:text-3xl"
+            >
+              Healthcare Services at Sudha Multispeciality Hospital in Karur
+            </h2>
+          </KarurReveal>
+
+          <ul className="mt-7 grid auto-rows-fr grid-cols-2 gap-3 sm:mt-9 sm:gap-4 lg:grid-cols-5 lg:gap-5">
+            {karurDepartments.map(({ label, icon, Icon, isNew }, index) => (
+              <KarurReveal
+                as="li"
+                delay={(index % 5) * 0.055}
+                key={label}
+                className="relative flex min-h-[7.75rem] min-w-0 flex-col items-center justify-center gap-2 rounded-2xl bg-[#eff3fd] px-3 py-5 text-center text-[#2b3990] sm:min-h-[9rem] sm:gap-3 sm:px-4"
               >
-                <div className="flex h-12 items-center justify-between gap-2">
-                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#eef8ff] text-[#2b3990] transition-colors group-hover:bg-[#2b3990] group-hover:text-white">
-                    <Icon aria-hidden="true" className="h-5 w-5" />
+                {isNew && (
+                  <span className="absolute right-2 top-2 rounded-full bg-[#b83a0b] px-2 py-0.5 text-[10px] font-bold uppercase text-white sm:right-3 sm:top-3 sm:text-xs">
+                    New
                   </span>
-                  {isNew && (
-                    <span className="rounded-full bg-[#c13d0a] px-2 py-0.5 text-xs font-bold uppercase text-white">
-                      New
-                    </span>
-                  )}
-                </div>
-                <div>
-                  <h3 className="min-h-6 text-lg font-bold leading-6 text-slate-900 lg:min-h-12 lg:text-base lg:leading-6 xl:min-h-6 xl:text-lg xl:leading-6">
-                    {title}
-                  </h3>
-                  <p className="mt-1.5 text-base leading-6 text-slate-600">
-                    {description}
-                  </p>
-                </div>
-              </motion.li>
+                )}
+                {icon ? (
+                  <Image src={icon} alt="" className="size-9 object-contain sm:size-11" />
+                ) : (
+                  <Icon aria-hidden="true" className="size-9 sm:size-11" strokeWidth={1.35} />
+                )}
+                <span className="flex min-h-10 items-center justify-center text-sm font-bold leading-snug sm:text-base">
+                  {label}
+                </span>
+              </KarurReveal>
             ))}
           </ul>
-
-          <motion.div
-            initial={initial}
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={entrance}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="mt-8 text-center sm:mt-10"
-          >
+          <KarurReveal className="mt-7 text-center sm:mt-9">
             <Link
               href="/specialities"
-              className="inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-[#2b3990] px-6 text-sm font-bold text-[#2b3990] transition-colors hover:bg-[#2b3990] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2b3990]"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#2b3990] px-6 py-2.5 text-sm font-bold text-[#2b3990] transition-colors hover:bg-[#2b3990] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2b3990]"
             >
               View all specialities
             </Link>
-          </motion.div>
+          </KarurReveal>
         </div>
       </section>
 
       <KarurDoctors />
 
-      <KarurTestimonials items={sampleTestimonials} />
+      <KarurReveal id="facilities" className="mx-auto max-w-[96rem] px-3 pb-16 pt-7 sm:px-5 sm:pb-20 lg:px-7">
+        <FacilitySlider />
+      </KarurReveal>
+      <section
+        id="why-choose-us"
+        aria-labelledby="karur-why-heading"
+        className="mx-auto max-w-[96rem] px-3 pb-10 sm:px-5 sm:pb-14 lg:px-7 lg:pb-16"
+      >
+        <div className="rounded-3xl bg-white px-4 py-8 sm:px-6 sm:py-10 lg:py-12">
+          <KarurReveal className="mx-auto max-w-2xl text-center">
+            <h2 id="karur-why-heading" className="text-2xl font-extrabold leading-tight text-slate-950 sm:text-3xl lg:text-4xl">
+              <span className="block">Why Choose</span>
+              Sudha Hospitals in <span className="text-[#2b3990]">Karur?</span>
+            </h2>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
+              Providing comprehensive, compassionate treatment tailored to every
+              patient&apos;s unique needs.
+            </p>
+          </KarurReveal>
+
+          <ul className="mt-6 grid auto-rows-fr gap-4 sm:mt-8 sm:grid-cols-4 lg:grid-cols-5 lg:gap-5">
+            {careReasons.map(({ title, description, icon }, index) => (
+              <KarurReveal
+                as="li"
+                delay={index * 0.055}
+                key={title}
+                className={
+                  "flex min-w-0 flex-col gap-3 rounded-2xl bg-[#eff3fd] p-5 sm:col-span-2 lg:col-span-1" +
+                  (index === careReasons.length - 1 ? " sm:col-start-2 lg:col-start-auto" : "")
+                }
+              >
+                <Image src={icon} alt="" className="size-11 object-contain" />
+                <div className="mt-1">
+                  <h3 className="text-base font-extrabold leading-snug text-slate-950">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{description}</p>
+                </div>
+              </KarurReveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <HospitalReviews isKarur />
 
       <section
         id="faq"
         aria-labelledby="karur-faq-heading"
         className="border-t border-[#dce5f0] bg-[#f0f7fd]"
       >
-        <motion.div
-          initial={initial}
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={entrance}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
-        >
+        <KarurReveal className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <h2
             id="karur-faq-heading"
             className="mb-8 text-center text-3xl font-extrabold leading-tight tracking-tight sm:mb-10 sm:text-4xl"
@@ -585,7 +340,7 @@ export default function Karur() {
             Frequently Asked Questions
           </h2>
           <Accordion accordionData={karurFaq} />
-        </motion.div>
+        </KarurReveal>
       </section>
     </main>
   );
