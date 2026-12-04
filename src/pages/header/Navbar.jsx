@@ -91,7 +91,7 @@ export default function Navbar() {
           <p className="text-center md:text-left">
             {isKarurPage
               ? "Welcome to Sudha Multispeciality Hospital in Karur!"
-              : "UpComing Events"}
+              : "Welcome to Sudha Multispeciality Hospital"}
           </p>
 
           {/* Right - Contact Numbers */}

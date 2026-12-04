@@ -110,7 +110,7 @@ export default function KarurDoctors() {
         </div>
 
         <div className="mx-auto max-w-2xl text-center">
-          <h2 id="karur-doctors-heading" className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-[#2b3990]">
+          <h2 id="karur-doctors-heading" className="inline-flex rounded-full text-white px-4 py-2 text-[30px] font-bold ">
             Meet Our Specialists
           </h2>
           {/* <h2

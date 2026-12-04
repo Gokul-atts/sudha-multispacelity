@@ -15,8 +15,17 @@ import Linear from "../assets/home/surgical/linear.webp";
 import Brachytherapy from "../assets/home/surgical/brachytheraphy.webp";
 import NICU from "../assets/home/surgical/NICU.webp";
 
+import Emergency from "../assets/home/surgical/emergency.webp";
+import Echo from "../assets/home/surgical/echo-and-tmt.webp";
+import CTScan from "../assets/home/surgical/ct-scan.webp";
+import Ambulance from "../assets/home/surgical/ambulance-support.webp";
+
 // ---- data ---- //
 const facilities = [
+  { title: "24/7  Emergency Care, critical care", image: Emergency },
+  { title: "CT Scan", image: CTScan },
+  { title: "24/7 Ambulance Support", image: Ambulance },
+  { title: "Echo and TMT", image: Echo },
   { title: "PET-CT", image: PETCT },
   { title: "MRI", image: MRI },
   { title: "Linear Accelerator", image: Linear },
